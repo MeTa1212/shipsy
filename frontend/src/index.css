@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+body {
+  font-size: 14px;
+  background: #f5f6fa;
+  color: #182139;
+  overflow-wrap: anywhere;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+main p,
+small {
+  display: block;
+  color: #596881;
+  font-size: 12px;
+  line-height: 1.7;
+}
+small {
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.panel,
+dialog {
+  background: white;
+  border: 1px solid #e2e6ee;
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #11224406;
+}
+dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(440px, 94vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #11192d80;
+  backdrop-filter: blur(3px);
+}
+label {
+  display: block;
+  font-weight: 600;
+}
+dialog input,
+select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.primary,
+.secondary,
+.stage {
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.primary {
+  background: #c94309;
+  color: white;
+}
+.primary:hover {
+  background: #a93408;
+}
+.secondary,
+.stage {
+  border: 1px solid #e1e6ee;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: capitalize;
+  padding: 10px;
+  font-size: 13px;
+}
+.stage b {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #e9eef5;
+  color: #334155;
+}
+.stage[aria-pressed='true'] {
+  background: #182139;
+  color: white;
+}
+.stage:hover,
+.secondary:hover {
+  border-color: #e76633;
+}
+.pin,
+.shop {
+  display: grid;
+  place-items: center;
+  background: #087e76;
+  border: 2px solid white;
+  color: white;
+  border-radius: 100%;
+  box-shadow: 0 2px 6px #17234040;
+  font: bold 12px system-ui;
+  width: 28px;
+  height: 28px;
+}
+.pin.busy {
+  background: #cf490c;
+}
+.shop {
+  background: #23324e;
+  border-radius: 4px;
+}
+.fleet {
+  background: white;
+  padding: 14px 20px;
+  overflow: auto;
+  height: 320px;
+}
+.leaflet-container {
+  z-index: 0;
+}
+@media (max-width: 700px) {
+  .fleet {
+    height: 190px;
+  }
+  .stage {
+    font-size: 12px;
+  }
+  .primary {
+    padding: 10px;
+  }
+}
