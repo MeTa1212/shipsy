@@ -83,14 +83,14 @@ export default function OrderColumn({ orders, open, ...props }) {
   const [count, setCount] = useState(10);
   if (!orders.length)
     return (
-      <p className="p-8 text-center text-slate-500">No orders in this stage</p>
+      <p className="empty p-8 text-center">No orders in this stage</p>
     );
   return (
     <div>
       {orders.slice(0, count).map((o) => (
         <div
           key={o.id}
-          className="flex flex-wrap items-center gap-3 border-t border-slate-100 py-3"
+          className="order-row flex flex-wrap items-center gap-3 border-t border-slate-200 py-4"
         >
           <button
             className="grid flex-1 basis-64 grid-cols-2 items-center gap-2 text-left hover:text-orange-700 md:grid-cols-4"

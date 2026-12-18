@@ -57,8 +57,8 @@ export default function AdminDashboard() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
-        <div className="flex items-center justify-between gap-2">
+      <main className="dispatch mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+        <div className="masthead flex items-center justify-between gap-2">
           <h2>Dispatch overview</h2>
           <button
             className="primary"
@@ -78,8 +78,8 @@ export default function AdminDashboard() {
             >
               <RiderMap {...{ orders, riders, stores, open }} />
             </Suspense>
-            <section className="panel p-4">
-              <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <section className="board panel p-4">
+              <div className="stages mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
                 {stages.map((s) => (
                   <button
                     key={s}

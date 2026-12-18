@@ -102,7 +102,7 @@ function Fleet({ target, riders, orders, open }) {
 export default function RiderMap({ stores, ...props }) {
   const [target, setTarget] = useState(null);
   return (
-    <div className="panel overflow-hidden">
+    <div className="map-panel panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
         <h3>Live fleet · Nagpur</h3>
         <div className="flex gap-3 text-xs">

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <pattern id="blocks" width="144" height="108" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <rect x="4" y="4" width="84" height="48" rx="6" fill="#243959"/>
+      <rect x="4" y="60" width="84" height="44" rx="6" fill="#213451"/>
+      <rect x="96" y="4" width="44" height="100" rx="6" fill="#273e5e"/>
+    </pattern>
+  </defs>
+  <path fill="url(#blocks)" d="M0 0h600v400H0z"/>
+  <path d="M-10 58Q120 77 201 184T415 305T620 391" stroke="#355d7c" stroke-width="36"/>
+  <path d="M-12 338L171 257Q184 251 178 238L155 186Q149 173 163 167L333 91Q347 85 353 99L383 165Q389 179 403 173L495 132" stroke="#101e35" stroke-width="20"/>
+  <path d="M-12 338L171 257Q184 251 178 238L155 186Q149 173 163 167L333 91Q347 85 353 99L383 165Q389 179 403 173L495 132" stroke="#ff9253" stroke-width="8"/>
+  <circle cx="89" cy="293" r="13" fill="#101e35" stroke="white" stroke-width="6"/>
+  <g transform="translate(275 117) rotate(-24)">
+    <circle r="44" fill="#89ebd3" opacity=".18"/>
+    <circle r="25" fill="#89ebd3" stroke="#101e35" stroke-width="4"/>
+    <path d="M-8 -11L14 0L-8 11L-4 0Z" fill="#101e35"/>
+  </g>
+  <path d="M495 135Q462 100 462 81a33 33 0 1 1 66 0q0 19-33 54" fill="#ff7738"/>
+  <circle cx="495" cy="81" r="12" fill="white"/>
+</svg>

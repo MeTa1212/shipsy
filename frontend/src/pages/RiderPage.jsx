@@ -10,7 +10,7 @@ export default function RiderPage() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-4xl space-y-5 p-5">
+      <main className="rider mx-auto max-w-4xl space-y-4 px-4 py-8 sm:px-6">
         <h2>My deliveries</h2>
         {error && <div role="alert">{error}</div>}
         {!data ? (
