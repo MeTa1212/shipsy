@@ -1,5 +1,5 @@
-﻿import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/useAuth';
+﻿import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 
 export default function Navbar() {
   const { user, role, logout } = useAuth();
@@ -7,16 +7,14 @@ export default function Navbar() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="brand">
-            B
-          </span>
+          <span className="brand">B</span>
           <div>
             <h1 className="text-base font-semibold text-slate-900">
               BeRam Delivery
@@ -29,15 +27,9 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <div className="hidden sm:block text-right text-sm">
               <p className="font-medium text-slate-800">{user.name}</p>
-              <p className="text-xs text-slate-600">
-                {role}
-              </p>
+              <p className="text-xs text-slate-600">{role}</p>
             </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="secondary"
-            >
+            <button type="button" onClick={handleLogout} className="secondary">
               Logout
             </button>
           </div>

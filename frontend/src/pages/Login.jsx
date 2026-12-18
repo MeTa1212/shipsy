@@ -7,6 +7,7 @@ export default function Login() {
   const { isAuthenticated, role, login } = useAuth();
   const navigate = useNavigate();
 
+  const [visible, setVisible] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -27,7 +28,9 @@ export default function Login() {
     } catch (err) {
       const message =
         err.response?.data?.message ||
-        'Login failed. Check your credentials and try again.';
+        (err.response
+          ? 'Sign-in failed. Please try again.'
+          : 'Cannot reach the sign-in service. Check your connection or try again later.');
       setError(message);
     } finally {
       setIsSubmitting(false);
@@ -82,16 +85,41 @@ export default function Login() {
               >
                 Password
               </label>
-              <input
-                id="password"
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  type={visible ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full"
+                />
+                <button
+                  className="peek"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed={visible}
+                  onClick={() => setVisible(!visible)}
+                >
+                  <span className="swap" aria-hidden="true">
+                    {[false, true].map((off) => (
+                      <svg
+                        key={String(off)}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      >
+                        <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                        <circle cx="12" cy="12" r="3" />
+                        {off && <path d="M3 3L21 21" />}
+                      </svg>
+                    ))}
+                  </span>
+                </button>
+              </div>
             </div>
 
             <button
@@ -99,7 +127,7 @@ export default function Login() {
               disabled={isSubmitting}
               className="primary w-full"
             >
-              {isSubmitting ? 'Signing in...' : 'Sign In'}
+              {isSubmitting ? 'Signing in...' : 'Sign in  →'}
             </button>
           </form>
         </div>

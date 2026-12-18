@@ -12,7 +12,7 @@ export default function Reports({ orders, riders }) {
     (100 * orders.filter((o) => o.status === 'cancelled').length) /
     orders.length;
   return (
-    <details className="reports panel p-4">
+    <details open className="reports panel p-4">
       <summary className="font-semibold">Delivery reports</summary>
       <div className="my-4 flex flex-wrap gap-5">
         <div>

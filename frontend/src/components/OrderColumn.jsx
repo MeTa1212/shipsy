@@ -79,40 +79,69 @@ export function Actions({ order: o, act, busy }) {
     </div>
   );
 }
-export default function OrderColumn({ orders, open, ...props }) {
+export default function OrderColumn({ orders, expanded, expand, ...props }) {
   const [count, setCount] = useState(10);
   if (!orders.length)
-    return (
-      <p className="empty p-8 text-center">No orders in this stage</p>
-    );
+    return <p className="empty p-8 text-center">No orders in this stage</p>;
   return (
     <div>
-      {orders.slice(0, count).map((o) => (
+      {orders.slice(0, count).map((o, index) => (
         <div
           key={o.id}
+          style={{ animationDelay: Math.min(index, 5) * 32 + 'ms' }}
           className="order-row flex flex-wrap items-center gap-3 border-t border-slate-200 py-4"
         >
           <button
             className="grid flex-1 basis-64 grid-cols-2 items-center gap-2 text-left hover:text-orange-700 md:grid-cols-4"
-            onClick={() => open(o.id)}
+            aria-expanded={expanded === o.id}
+            aria-controls={`details-${o.id}`}
+            onClick={() => expand(expanded === o.id ? null : o.id)}
+          >
+            <span>
+              {o.store_name} → {o.customer_name}
+              <small>Order #{o.id}</small>
+            </span>
+            <mark data-state={o.status}>{o.status.replace('_', ' ')}</mark>
+          </button>
+          <div
+            id={`details-${o.id}`}
+            className="fold"
+            inert={expanded !== o.id}
           >
             <div>
-              <b>
-                #{o.id} · {o.customer_name}
-              </b>
-              <p>{date(o.created_at)}</p>
+              <div className="parcel">
+                {o.status !== 'cancelled' && (
+                  <progress
+                    max="5"
+                    value={
+                      [
+                        'placed',
+                        'accepted',
+                        'rider_assigned',
+                        'picked_up',
+                        'delivered',
+                      ].indexOf(o.status) + 1
+                    }
+                  />
+                )}
+                <div className="flex justify-between gap-2">
+                  <span>
+                    <small>Amount</small>
+                    {money.format(o.amount)}
+                  </span>
+                  <span>
+                    <small>Rider</small>
+                    {o.rider_name || 'Unassigned'}
+                  </span>
+                </div>
+                <Actions order={o} {...props} />
+                <details>
+                  <summary>Delivery history and details</summary>
+                  <OrderDetail order={o} />
+                </details>
+              </div>
             </div>
-            <div>
-              {o.store_name}
-              <p>{o.address}</p>
-            </div>
-            <span>
-              {o.rider_name ||
-                (o.status === 'accepted' ? 'Waiting for rider' : 'Unassigned')}
-            </span>
-            <b>{money.format(o.amount)}　›</b>
-          </button>
-          <Actions order={o} {...props} />
+          </div>
         </div>
       ))}
       {orders.length > count && (
