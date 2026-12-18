@@ -66,6 +66,9 @@ test('Delivery console', async (t) => {
     for (const path of ['orders', 'stores', 'riders', 'riders/2/orders'])
       await api(path, rider, 'GET', undefined, 403);
     await api('orders/210/accept', rider, 'PATCH', undefined, 403);
+    await api('orders/210/cancel', rider, 'PATCH', undefined, 403);
+    await api('orders', rider, 'POST', {}, 403);
+    await api('riders/me/orders', admin, 'GET', undefined, 403);
     assert.equal((await api('auth/me', rider)).rider_id, 1);
     assert.equal((await api('orders', admin)).length, 210);
     assert.equal((await api('stores', admin)).length, 5);
@@ -86,6 +89,22 @@ test('Delivery console', async (t) => {
     api('orders', admin, 'POST', body, code);
   const patch = (id, action, code) =>
     api('orders/' + id + '/' + action, admin, 'PATCH', undefined, code);
+  await t.test('only the six permitted status changes are allowed', async () => {
+    const { canTransition } = await import('./src/services/orderService.js');
+    const allowed = {
+      placed: ['accepted', 'cancelled'],
+      accepted: ['rider_assigned', 'cancelled'],
+      rider_assigned: ['picked_up'],
+      picked_up: ['delivered'],
+      delivered: [],
+      cancelled: [],
+    };
+    for (const [from, targets] of Object.entries(allowed)) {
+      for (const to of Object.keys(allowed)) {
+        assert.equal(canTransition(from, to), targets.includes(to), from + ' -> ' + to);
+      }
+    }
+  });
   await t.test(
     'validation, manual cancellation and expiry including late acceptance',
     async () => {
@@ -105,11 +124,13 @@ test('Delivery console', async (t) => {
       await patch(208, 'cancel');
       await patch(210, 'accept', 409);
       for (const id of [1, 2, 201, 205]) await patch(id, 'cancel', 409);
+      const fresh = await create();
       await query(
         "UPDATE orders SET created_at=now()-interval '121 seconds' WHERE id=209",
       );
       await expireOrders();
       assert.equal((await api('orders/209', admin)).status, 'cancelled');
+      assert.equal((await api('orders/' + fresh.id, admin)).status, 'placed');
       const { id } = await create();
       await query(
         "UPDATE orders SET created_at=now()-interval '120 seconds' WHERE id=$1",
@@ -119,6 +140,21 @@ test('Delivery console', async (t) => {
       assert.equal((await api('orders/' + id, admin)).status, 'cancelled');
     },
   );
+  await t.test('assignment uses store distance, ignoring client status and rider', async () => {
+    await query('DELETE FROM orders');
+    // The customer is at store 1. Rider 5 is closest to the pickup at store 5.
+    const order = await create({
+      ...data,
+      store_id: 5,
+      status: 'delivered',
+      rider_id: 1,
+    });
+    assert.equal(order.status, 'placed');
+    assert.equal(order.rider_id, null);
+    const assigned = await patch(order.id, 'accept');
+    assert.equal(assigned.status, 'rider_assigned');
+    assert.equal(assigned.rider_id, 5);
+  });
   await t.test(
     'nearest, concurrent capacity, FIFO movement and waiting retry',
     async () => {
