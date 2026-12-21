@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'leaflet/dist/leaflet.css';
+@import './components/dispatch.css';
 
 :root {
   --ink: #101e35;

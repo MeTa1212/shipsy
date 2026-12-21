@@ -1,4 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+function Expiry({ created }) {
+  const [now, setNow] = useState(() => Date.now());
+  const seconds = Math.max(
+    0,
+    Math.ceil((Date.parse(created) + 120000 - now) / 1000),
+  );
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <small className="expiry" data-urgent={seconds <= 30} role="timer">
+      {seconds
+        ? 'Auto-cancels in ' +
+          Math.floor(seconds / 60) +
+          ':' +
+          String(seconds % 60).padStart(2, '0')
+        : 'Checking status…'}
+    </small>
+  );
+}
 const money = new Intl.NumberFormat('en-IN', {
   style: 'currency',
   currency: 'INR',
@@ -23,7 +45,23 @@ export function OrderDetail({ order: o }) {
       </div>
       <div>
         <small>Drop-off</small>
-        {o.customer_lat}, {o.customer_lng}
+        <a
+          className="map-link"
+          target="_blank"
+          rel="noreferrer"
+          href={
+            'https://www.openstreetmap.org/?mlat=' +
+            o.customer_lat +
+            '&mlon=' +
+            o.customer_lng +
+            '#map=18/' +
+            o.customer_lat +
+            '/' +
+            o.customer_lng
+          }
+        >
+          View drop-off on map ↗
+        </a>
       </div>
       {o.rider_name && (
         <div>
@@ -31,7 +69,7 @@ export function OrderDetail({ order: o }) {
           {o.rider_name} · {o.rider_lat.toFixed(5)}, {o.rider_lng.toFixed(5)}
         </div>
       )}
-      <dl>
+      <dl className="order-timeline">
         {[
           'created',
           'accepted',
@@ -42,10 +80,7 @@ export function OrderDetail({ order: o }) {
         ].map(
           (k) =>
             o[k + '_at'] && (
-              <div
-                className="flex justify-between border-t border-slate-100 py-2"
-                key={k}
-              >
+              <div className="flex justify-between gap-2 py-2" key={k}>
                 <dt className="capitalize">{k.replace('_', ' ')}</dt>
                 <dd>{date(o[k + '_at'])}</dd>
               </div>
@@ -100,6 +135,7 @@ export default function OrderColumn({ orders, expanded, expand, ...props }) {
             <span>
               {o.store_name} → {o.customer_name}
               <small>Order #{o.id}</small>
+              {o.status === 'placed' && <Expiry created={o.created_at} />}
             </span>
             <mark data-state={o.status}>{o.status.replace('_', ' ')}</mark>
           </button>

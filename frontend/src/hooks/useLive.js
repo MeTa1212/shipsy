@@ -48,5 +48,5 @@ export default function useLive(paths) {
     };
   }, [token]);
   usePolling(refresh, connected && !error ? 10000 : 2000);
-  return { data, error, refresh };
+  return { data, error, refresh, connected };
 }

@@ -2,7 +2,7 @@ import Navbar from '../components/Navbar';
 import { OrderDetail } from '../components/OrderColumn';
 import useLive from '../hooks/useLive';
 export default function RiderPage() {
-  const { data, error } = useLive(['/riders/me/orders']);
+  const { data, error, connected } = useLive(['/riders/me/orders']);
   const [orders = []] = data || [];
   const active = orders
     .filter((o) => o.status !== 'delivered')
@@ -11,7 +11,17 @@ export default function RiderPage() {
     <>
       <Navbar />
       <main className="rider mx-auto max-w-4xl space-y-4 px-4 py-8 sm:px-6">
-        <h2>My deliveries</h2>
+        <h2>
+          My deliveries
+          {data && (
+            <span className="rider-capacity">
+              {active.length}/2 active
+              <span className="sync-state" data-live={connected && !error}>
+                {error ? 'Reconnecting' : connected ? 'Live' : 'Polling'}
+              </span>
+            </span>
+          )}
+        </h2>
         {error && <div role="alert">{error}</div>}
         {!data ? (
           'Loading deliveries…'
